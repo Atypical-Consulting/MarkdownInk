@@ -57,13 +57,13 @@ jobs:
       - name: Deploy to GitHub Pages (attempt 1)
         id: d1
         continue-on-error: true
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
       - name: Deploy to GitHub Pages (attempt 2)
         id: d2
         if: steps.d1.outcome == 'failure'
         continue-on-error: true
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
       - name: Deploy to GitHub Pages (attempt 3)
         id: d3
         if: steps.d1.outcome == 'failure' && steps.d2.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
