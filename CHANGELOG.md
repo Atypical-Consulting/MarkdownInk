@@ -4,6 +4,13 @@ All notable changes to MarkdownInk are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1](https://github.com/Atypical-Consulting/MarkdownInk/compare/v1.0.0...v1.0.1) (2026-12-22)
+
+
+### Changed
+
+* bring the repository in line with the portfolio ADRs ([#43](https://github.com/Atypical-Consulting/MarkdownInk/issues/43)) ([321a26e](https://github.com/Atypical-Consulting/MarkdownInk/commit/321a26ef2264e2bd2c2431766a37f2c6c59694b3))
+
 ## [1.0.0] - 2026-07-07
 
 ### Added
