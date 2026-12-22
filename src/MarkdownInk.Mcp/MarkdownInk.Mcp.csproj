@@ -18,7 +18,7 @@
 
     <!-- Docker Container Support -->
     <EnableSdkContainerSupport>true</EnableSdkContainerSupport>
-    <ContainerRepository>phmatray/markdownink-mcp</ContainerRepository>
+    <ContainerRepository>atypical-consulting/markdownink-mcp</ContainerRepository>
     <ContainerFamily>alpine</ContainerFamily>
   </PropertyGroup>
 

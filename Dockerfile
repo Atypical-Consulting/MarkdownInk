@@ -1,5 +1,6 @@
 # Stage 1: Build
-FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
+# Built on the runner's own architecture: the RID below cross-compiles, so the SDK never runs under QEMU.
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 
 # The runtime stage below is alpine (musl), so map BuildKit's TARGETARCH to the matching musl RID.
