@@ -57,7 +57,7 @@ jobs:
         run: dotnet build MarkdownInk.slnx --no-restore -c Release
 
       - name: Test
-        run: dotnet test MarkdownInk.slnx --no-build -c Release
+        run: dotnet test --solution MarkdownInk.slnx --no-build -c Release
 
       - name: Pack
         run: |
