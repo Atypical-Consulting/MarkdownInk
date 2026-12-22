@@ -19,7 +19,7 @@ jobs:
       id-token: write # request the GitHub OIDC token for NuGet Trusted Publishing
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-dotnet@v4
         with:
@@ -168,7 +168,7 @@ jobs:
       id-token: write   # OIDC token for `mcp-publisher login github-oidc` (proves the io.github.atypical-consulting namespace)
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Extract version from tag
         id: version
