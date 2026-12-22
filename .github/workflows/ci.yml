@@ -43,7 +43,7 @@ jobs:
       - name: Build
         run: dotnet build MarkdownInk.slnx --no-restore -c Release
 
-      # The test projects use the Microsoft Testing Platform (xunit.v3 with
-      # TestingPlatformDotnetTestSupport), so `dotnet test` drives them directly.
+      # The test projects use the Microsoft Testing Platform (xunit.v3), which
+      # `dotnet test` drives directly through the runner selected in global.json.
       - name: Test
-        run: dotnet test MarkdownInk.slnx --no-build -c Release
+        run: dotnet test --solution MarkdownInk.slnx --no-build -c Release

@@ -7,7 +7,6 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>false</IsPackable>
-    <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
     <!-- xUnit1051: tests deliberately don't thread TestContext.Current.CancellationToken through
          the render/file helpers; the operations are fast and self-contained. -->
     <NoWarn>$(NoWarn);xUnit1051</NoWarn>
@@ -18,7 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="xunit.v3" Version="3.2.2" />
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
     <PackageReference Include="Shouldly" Version="4.3.0" />
   </ItemGroup>
 
