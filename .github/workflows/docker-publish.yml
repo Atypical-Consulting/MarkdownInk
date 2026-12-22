@@ -4,9 +4,13 @@ on:
   push:
     tags:
       - 'v*'
+  # release-please.yml starts this on the tag it made: a tag pushed with GITHUB_TOKEN fires no `push`.
+  workflow_dispatch:
 
 jobs:
   test:
+    # A manual run must be on a version tag: the version comes from the ref name.
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -24,18 +28,12 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.nuget/packages
-          key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj') }}
+          key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj', 'Directory.Packages.props') }}
           restore-keys: |
             ${{ runner.os }}-nuget-
 
-      - name: Restore dependencies
-        run: dotnet restore MarkdownInk.slnx
-
-      - name: Build
-        run: dotnet build MarkdownInk.slnx --no-restore -c Release
-
-      - name: Test
-        run: dotnet test --solution MarkdownInk.slnx --no-build -c Release
+      - name: Build and test with build.cs
+        run: dotnet run build.cs -- test
 
   docker:
     needs: test

@@ -1,6 +1,6 @@
 # Welcome to mdink
 
-This is a **terminal markdown renderer** built with .NET 10.
+This is a **terminal markdown renderer** built with .NET 11.
 
 ## Features
 

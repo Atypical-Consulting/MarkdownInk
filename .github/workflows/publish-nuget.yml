@@ -4,12 +4,16 @@ on:
   push:
     tags:
       - 'v*'
+  # release-please.yml starts this on the tag it made: a tag pushed with GITHUB_TOKEN fires no `push`.
+  workflow_dispatch:
 
 permissions:
   contents: write  # required to create the GitHub Release
 
 jobs:
   publish:
+    # A manual run must be on a version tag: the version comes from the ref name.
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
 
     # Job-level, so it must restate contents: write — a job-level block REPLACES the
@@ -35,7 +39,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.nuget/packages
-          key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj') }}
+          key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj', 'Directory.Packages.props') }}
           restore-keys: |
             ${{ runner.os }}-nuget-
 
@@ -50,22 +54,8 @@ jobs:
             .mcp/server.json > .mcp/server.json.tmp
           mv .mcp/server.json.tmp .mcp/server.json
 
-      - name: Restore dependencies
-        run: dotnet restore MarkdownInk.slnx
-
-      - name: Build
-        run: dotnet build MarkdownInk.slnx --no-restore -c Release
-
-      - name: Test
-        run: dotnet test --solution MarkdownInk.slnx --no-build -c Release
-
-      - name: Pack
-        run: |
-          dotnet pack src/MarkdownInk.Mcp/MarkdownInk.Mcp.csproj \
-            -c Release \
-            --no-build \
-            -p:MinVerVersionOverride=${{ steps.version.outputs.VERSION }} \
-            -o ./nupkg
+      - name: Build, test and pack with build.cs
+        run: dotnet run build.cs -- test pack --package-version "${{ steps.version.outputs.VERSION }}"
 
       # Assert the artifact is actually correct BEFORE it leaves the building. A green
       # `dotnet pack` only means the command exited 0 - it does not prove the McpServer package
@@ -146,8 +136,7 @@ jobs:
         run: |
           want="${{ steps.version.outputs.VERSION }}"
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            echo "Release $GITHUB_REF_NAME already exists - updating notes and assets."
-            gh release edit "$GITHUB_REF_NAME" --title "v$want" --notes-file release-notes.md
+            echo "Release $GITHUB_REF_NAME already exists (release-please wrote its notes) - updating assets."
             gh release upload "$GITHUB_REF_NAME" ./nupkg/*.nupkg MarkdownInk.Mcp.mcpb --clobber
           else
             gh release create "$GITHUB_REF_NAME" \

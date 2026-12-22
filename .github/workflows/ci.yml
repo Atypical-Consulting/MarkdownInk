@@ -2,9 +2,8 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
-    branches: [main]
 
 permissions:
   contents: read
@@ -33,17 +32,9 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.nuget/packages
-          key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj') }}
+          key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj', 'Directory.Packages.props') }}
           restore-keys: |
             ${{ runner.os }}-nuget-
 
-      - name: Restore dependencies
-        run: dotnet restore MarkdownInk.slnx
-
-      - name: Build
-        run: dotnet build MarkdownInk.slnx --no-restore -c Release
-
-      # The test projects use the Microsoft Testing Platform (xunit.v3), which
-      # `dotnet test` drives directly through the runner selected in global.json.
-      - name: Test
-        run: dotnet test --solution MarkdownInk.slnx --no-build -c Release
+      - name: Build, test and pack with build.cs
+        run: dotnet run build.cs -- test pack

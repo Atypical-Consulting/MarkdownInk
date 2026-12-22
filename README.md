@@ -28,7 +28,7 @@ agents can render it for you.
 
 [![CI](https://github.com/Atypical-Consulting/MarkdownInk/actions/workflows/ci.yml/badge.svg)](https://github.com/Atypical-Consulting/MarkdownInk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)
+![.NET 11](https://img.shields.io/badge/.NET-11-512BD4)
 
 🌐 **[atypical-consulting.github.io/MarkdownInk](https://atypical-consulting.github.io/MarkdownInk/)**
 
@@ -59,7 +59,7 @@ One rendering engine, two ways to use it:
 
 ## Quick start (CLI)
 
-Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download).
+Requires the [.NET 11 SDK](https://dotnet.microsoft.com/download).
 
 ```bash
 # Build and install the mdink global tool from source
@@ -108,7 +108,7 @@ Add it to your client config (launched on demand via `dnx`, the .NET tool runner
 | Method | How |
 | --- | --- |
 | **mdink CLI** | `dotnet pack src/MarkdownInk -o nupkg && dotnet tool install -g --add-source nupkg MarkdownInk` |
-| **MCP · dnx** | Add the `mcpServers` config above (needs the .NET 10 SDK). |
+| **MCP · dnx** | Add the `mcpServers` config above (needs the .NET 11 SDK). |
 | **MCP · Docker** | `docker build -t markdownink-mcp .` then `docker run -i --rm markdownink-mcp` |
 | **From source** | `dotnet run --project src/MarkdownInk -- README.md` (CLI) · `dotnet run --project src/MarkdownInk.Mcp` (MCP server) |
 
