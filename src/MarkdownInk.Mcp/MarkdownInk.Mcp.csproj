@@ -34,7 +34,7 @@
        Docker publish passes `-r linux-musl-{x64,arm64}` on the command line only. -->
 
   <ItemGroup>
-    <PackageReference Include="MinVer" Version="7.0.0" PrivateAssets="All" />
+    <PackageReference Include="MinVer" Version="8.0.0" PrivateAssets="All" />
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
     <PackageReference Include="ModelContextProtocol" Version="1.4.2" />
   </ItemGroup>
