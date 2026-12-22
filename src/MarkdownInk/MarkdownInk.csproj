@@ -25,7 +25,7 @@
     <PackageReference Include="Markdig" Version="1.6.0" />
     <PackageReference Include="Spectre.Console" Version="0.57.2" />
     <PackageReference Include="TextMateSharp" Version="3.0.2" />
-    <PackageReference Include="TextMateSharp.Grammars" Version="1.0.70" />
+    <PackageReference Include="TextMateSharp.Grammars" Version="3.0.2" />
   </ItemGroup>
 
 </Project>
