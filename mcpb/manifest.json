@@ -4,7 +4,7 @@
   "display_name": "MarkdownInk.Mcp",
   "version": "1.0.0",
   "description": "Render Markdown beautifully to terminal-ready ANSI — syntax highlighting, tables, lists, and footnotes — over MCP.",
-  "long_description": "MarkdownInk.Mcp exposes the MarkdownInk rendering engine (Markdig + Spectre.Console + TextMateSharp) as an MCP server, so an AI agent can turn Markdown into beautiful, terminal-ready output: headings, syntax-highlighted fenced code blocks, tables, ordered/unordered/task lists, nested block quotes, footnotes, and OSC-8 clickable links. Output is ANSI-colored by default, or plain text with `ansi: false`.\n\nRequires the **.NET 10 SDK** on your machine: this bundle launches the server on demand with `dnx` (the SDK's NuGet tool runner). Nothing is pre-installed — `dnx` fetches and caches the `MarkdownInk.Mcp` NuGet package on first use.",
+  "long_description": "MarkdownInk.Mcp exposes the MarkdownInk rendering engine (Markdig + Spectre.Console + TextMateSharp) as an MCP server, so an AI agent can turn Markdown into beautiful, terminal-ready output: headings, syntax-highlighted fenced code blocks, tables, ordered/unordered/task lists, nested block quotes, footnotes, and OSC-8 clickable links. Output is ANSI-colored by default, or plain text with `ansi: false`.\n\nRequires the **.NET 11 SDK** on your machine: this bundle launches the server on demand with `dnx` (the SDK's NuGet tool runner). Nothing is pre-installed — `dnx` fetches and caches the `MarkdownInk.Mcp` NuGet package on first use.",
   "author": {
     "name": "MarkdownInk Contributors",
     "url": "https://github.com/Atypical-Consulting/MarkdownInk"

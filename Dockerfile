@@ -1,5 +1,5 @@
 # Stage 1: Build
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 
 # The runtime stage below is alpine (musl), so map BuildKit's TARGETARCH to the matching musl RID.
@@ -15,7 +15,7 @@ RUN arch="${TARGETARCH:-$(uname -m)}" \
     && echo "$rid" > /tmp/rid
 
 # Copy solution and project files for layer caching
-COPY MarkdownInk.slnx ./
+COPY MarkdownInk.slnx Directory.Build.props Directory.Packages.props ./
 COPY src/MarkdownInk/MarkdownInk.csproj src/MarkdownInk/
 COPY src/MarkdownInk.Mcp/MarkdownInk.Mcp.csproj src/MarkdownInk.Mcp/
 COPY tests/MarkdownInk.Tests/MarkdownInk.Tests.csproj tests/MarkdownInk.Tests/
@@ -39,7 +39,7 @@ RUN dotnet publish src/MarkdownInk.Mcp/MarkdownInk.Mcp.csproj \
     -o /app/publish
 
 # Stage 2: Runtime
-FROM mcr.microsoft.com/dotnet/runtime:10.0-alpine AS runtime
+FROM mcr.microsoft.com/dotnet/runtime:11.0-alpine AS runtime
 WORKDIR /app
 
 # icu-libs is needed for globalization (syntax highlighting / text handling).

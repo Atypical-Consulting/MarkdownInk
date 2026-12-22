@@ -1,0 +1,43 @@
+name: release-please
+
+# On every push to the default branch, release-please keeps one release PR up to date (CHANGELOG.md,
+# .release-please-manifest.json and the versions listed in release-please-config.json). Merging that
+# PR tags vX.Y.Z and creates the GitHub Release, then the publish workflows start on that tag.
+on:
+  push:
+    branches: [main, dev]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write # release-please creates its `autorelease: pending` label
+  actions: write # start the publish workflows
+
+# Never cancel a run mid-tag: the tag and manifest could be left half-applied.
+concurrency:
+  group: release-please
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5
+        id: release
+        with:
+          target-branch: ${{ github.ref_name }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+      # A tag made with GITHUB_TOKEN never triggers `on: push: tags`, but workflow_dispatch does. Each
+      # workflow keeps its own file name, which the Trusted Publishing policy on nuget.org checks.
+      - name: Publish the release
+        if: ${{ steps.release.outputs.release_created == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag_name }}
+        run: |
+          gh workflow run publish-nuget.yml --repo "$GITHUB_REPOSITORY" --ref "$TAG"
+          gh workflow run docker-publish.yml --repo "$GITHUB_REPOSITORY" --ref "$TAG"

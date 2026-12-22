@@ -2,10 +2,7 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>MarkdownInk.Mcp.Tests</RootNamespace>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>false</IsPackable>
     <!-- xUnit1051: tests deliberately don't thread TestContext.Current.CancellationToken through
          the render/file helpers; the operations are fast and self-contained. -->
@@ -17,8 +14,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="xunit.v3" Version="4.0.4" />
-    <PackageReference Include="Shouldly" Version="4.3.0" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="Shouldly" />
   </ItemGroup>
 
   <ItemGroup>
