@@ -21,6 +21,6 @@
 
   <!-- build.cs is a project of the repository: its #:package directives read their version here. -->
   <ItemGroup Label="Build">
-    <PackageVersion Include="Isotope.DotNet" Version="0.5.0" />
+    <PackageVersion Include="Isotope.DotNet" Version="0.6.0" />
   </ItemGroup>
 </Project>
